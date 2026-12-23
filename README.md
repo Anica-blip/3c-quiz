@@ -2,7 +2,7 @@
 
 > ⚖️ This repository is protected under a binding [Legal Disclaimer](./LEGAL_DISCLAIMER.md) that governs all use, cloning, and forking from the date of inception. Please read before use.
 
-> A customizable quiz application with dynamic backgrounds and navigation, structured for easy integration with an admin/editor app for quiz text management.
+> The public player for the 3C quizzes. Live at https://anica-blip.github.io/3c-quiz/ — quizzes are made in [3c-quiz-admin](https://github.com/Anica-blip/3c-quiz-admin).
 
 ---
 
@@ -27,49 +27,54 @@ Together, they create a balanced environment for growth, learning, and progressi
 
 ---
 
-## File Structure
+## ❓ What Is 3C Quiz?
+
+The public quiz player. A visitor opens a link with a quiz name in it, the player fetches that quiz from the 3C Quiz Worker and shows it page by page on top of the background pictures: cover, intro, up to 8 questions with 3 or 4 answers, a pre-result page, one of four results (A to D) and a thank-you page. Visitors do not sign in, and nothing about them is stored. The quizzes themselves are made and saved in the owner-only editor [3c-quiz-admin](https://github.com/Anica-blip/3c-quiz-admin).
+
+Open a quiz: `https://anica-blip.github.io/3c-quiz/?quizUrl=quiz.01`
+
+## 🗂️ File Structure
 
 - `index.html` – Main HTML entry.
-- `quiz-config.js` – Quiz configuration (to be dynamically updated in the future).
-- `quiz.app.js` – Main JavaScript logic for quiz rendering and navigation.
-- `style.css` – Styles for containers, overlays, and buttons.
-- `static/` – All static assets (background images, navigation buttons, etc.)
+- `quiz.app.js` – Fetches the quiz from the Worker and handles rendering and navigation.
+- `style.css` – Styles for containers, overlays and buttons.
+- `static/` – Background images (`1.png` to `6.png`, with `3a`–`3h` and `5a`–`5d`).
+- `LICENSE`, `LEGAL_DISCLAIMER.md` – Licence and legal terms.
 
-## Background Images
+Quiz text and layout are not stored here. Each quiz is one JSON file in Cloudflare R2, served by the Worker.
 
-- `1.png`  – Cover background image
-- `2.png`  – Quiz intro/title/description background
-- `3a.png` to `3h.png` – Question backgrounds (max 8)
-- `4.png`  – Pre-results description background
-- `5a.png` to `5d.png` – Results backgrounds (A/B/C/D)
-- `6.png`  – Thank you/exit background
+## 🖼️ Background Images
 
-## Navigating Buttons
+- `1.png` – Cover
+- `2.png` – Intro/title/description
+- `3a.png` to `3h.png` – Question pages (max 8)
+- `4.png` – Pre-results
+- `5a.png` to `5d.png` – Results A/B/C/D
+- `6.png` – Thank you/exit
 
-All navigation buttons are stored in `/static`.
+## ⚙️ How It Is Built
 
-## Quiz Flow
+| Part | What |
+|---|---|
+| Front end | Plain HTML, CSS and JavaScript, no build step |
+| Quiz files | Cloudflare R2 bucket `3c-library-files`, folder `Quizzes/` (one JSON file per quiz) |
+| Worker | `3c-quiz` — public read of a quiz, owner-only save. Its record copy is in `3c-quiz-admin/worker/` |
+| Editor | [3c-quiz-admin](https://github.com/Anica-blip/3c-quiz-admin) (owner only) |
+| Hosting | GitHub Pages |
+| Sign-in | None in the player |
 
-1. **Cover Page**: 1.png
-2. **Intro/Description**: 2.png
-3. **Questions**: 3a.png, 3b.png, ..., 3h.png (up to 8)
-   - Each page supports 3 or 4 answers.
-4. **Pre-Result Description**: 4.png
-5. **Results**:
-   - 5a.png – Result A
-   - 5b.png – Result B
-   - 5c.png – Result C
-   - 5d.png – Result D
-6. **Thank You**: 6.png
+Names only here. Every address and step is in [SETUP.md](SETUP.md).
 
-## Next Steps
+## 🔐 Security and Privacy
 
-- Refactor `quiz.app.js` to remove legacy Q&A buttons and ensure all navigation is via bottom buttons.
-- Prepare for admin/editor app (to manage quiz text).
+- **Who can play:** anyone with a quiz link. No sign-in, and no answers or personal data are collected or stored.
+- **Who can change a quiz:** only the owner, through the editor. The Worker checks the owner before it saves anything.
+- **No secrets** are kept in this repository.
 
----
+## 📖 Documentation
 
-*This project is the template/operational version of the quiz app. All quiz content will eventually be managed via a separate admin/editor app for easy editing and updating.*
+- [SETUP.md](SETUP.md) — every connection and step to run, change or move this app
+- [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md)
 
 ---
 
